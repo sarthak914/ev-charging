@@ -1,0 +1,14 @@
+model,family,MAE,RMSE,MAPE (%),MAE vs hour-of-week avg (%),days better than weekly naive,hours flagged,correct flags,precision,recall,F1
+"Profile + SARIMA(2, 0, 2)(1, 0, 1)24",Classical,1.766,2.544,33.784,-7.311,22,68.0,55.0,0.809,0.611,0.696
+Ensemble (best classical + best ML),Ensemble,1.852,2.724,33.852,-2.8,21,65.0,52.0,0.8,0.578,0.671
+Hour-of-week average,Baseline,1.906,2.599,40.981,0.0,20,64.0,53.0,0.828,0.589,0.688
+"XGBoost (direct, depth 4, 150 trees)",Machine learning,1.97,2.943,34.759,3.368,21,66.0,51.0,0.773,0.567,0.654
+"Profile + SARIMA(2, 1, 2)(1, 0, 1)24 [d=1 alternative]",Classical,2.006,2.849,39.472,5.283,18,62.0,49.0,0.79,0.544,0.645
+LSTM (average of 3 networks),Deep learning,2.053,3.008,37.175,7.717,19,60.0,49.0,0.817,0.544,0.653
+"Holt-Winters (s=168, damped trend)",Classical,2.239,2.937,45.552,17.495,17,56.0,38.0,0.679,0.422,0.521
+"Weekly SARIMA(2, 0, 1)(1, 0, 1)24×(0,1,0)168",Classical,2.341,3.3,41.748,22.816,16,73.0,57.0,0.781,0.633,0.699
+Prophet (changepoint scale 0.5),Machine learning,2.364,2.933,59.011,24.035,14,61.0,53.0,0.869,0.589,0.702
+Seasonal naive (168 h),Baseline,2.44,3.332,48.75,28.061,0,79.0,61.0,0.772,0.678,0.722
+"SARIMA(2, 0, 1)(1, 1, 1)24",Classical,4.152,6.231,73.258,117.878,5,0.0,0.0,,0.0,
+Seasonal naive (24 h),Baseline,4.333,7.606,65.155,127.387,7,90.0,53.0,0.589,0.589,0.589
+"ARIMA(2, 1, 1)",Classical,8.611,13.473,64.179,351.841,6,0.0,0.0,,0.0,

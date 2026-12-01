@@ -1,0 +1,26 @@
+# Secret API key and private settings: never upload or share
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Jupyter and Python temporary files
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Virtual environment made by setup_and_run.bat / setup_and_run.sh
+.venv/
+venv/
+
+# Drafts and work-in-progress that are not part of the project
+web/heroes.html
+web/variants.html
+Untitled.ipynb
+
+# Report and presentation stay private (not part of the code repository)
+Final_Milestone3/
+*.pptx
+*.docx
+*.pdf
+~$*

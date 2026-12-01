@@ -1,0 +1,19 @@
+model,setting,validation MAE
+XGBoost v1 (recursive),"depth 3, 200 trees",1.7839
+XGBoost v2 (direct),"depth 4, 150 trees",1.7004
+XGBoost v2 (direct),"depth 3, 150 trees",1.7342
+XGBoost v2 (direct),"depth 2, 300 trees",1.764
+XGBoost v2 (direct),"depth 3, 300 trees",1.775
+XGBoost v2 (direct),"depth 4, 300 trees",1.7835
+XGBoost v2 (direct),"depth 2, 600 trees",1.8012
+XGBoost v2 (direct),"depth 2, 150 trees",1.821
+XGBoost v2 (direct),"depth 3, 600 trees",1.8495
+XGBoost v2 (direct),"depth 4, 600 trees",1.8798
+Prophet,changepoint scale 0.5,2.0547
+Prophet,changepoint scale 0.05,2.0623
+Prophet,changepoint scale 0.01,2.3812
+LSTM,"seed 1, best epoch 12",1.7313
+LSTM,"seed 2, best epoch 25",1.6658
+LSTM,"seed 3, best epoch 33",1.8178
+LSTM,average of 3 seeds,1.6833
+Hour-of-week average (baseline),-,1.9459

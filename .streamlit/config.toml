@@ -1,0 +1,11 @@
+# Streamlit settings for the dashboard (read automatically when you run app.py from this folder)
+
+[theme]
+base = "dark"
+primaryColor = "#1baf7a"              # aqua: the "electric" accent used everywhere
+backgroundColor = "#070c16"           # night-time navy
+secondaryBackgroundColor = "#0f1828"  # slightly lighter panels (sidebar, widgets)
+textColor = "#e6edf7"
+
+[browser]
+gatherUsageStats = false              # don't send usage statistics to Streamlit
