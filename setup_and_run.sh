@@ -32,6 +32,15 @@ if ! "$VPY" -m pip install -q --disable-pip-version-check -r requirements.txt; t
   "$VPY" -m pip install -q --disable-pip-version-check -r /tmp/chargecast_requirements.txt
 fi
 
+if [ ! -f .venv/ml_installed.txt ]; then
+  echo "[2b/3] Installing the Phase 3 model packages (XGBoost, Prophet, PyTorch; first time only) ..."
+  if "$VPY" -m pip install -q --disable-pip-version-check -r requirements-ml.txt      || { grep -v -e '^#' -e '^-r' requirements-ml.txt | sed 's/==.*//' | grep -v '^\s*$' > /tmp/chargecast_requirements_ml.txt           && "$VPY" -m pip install -q --disable-pip-version-check -r /tmp/chargecast_requirements_ml.txt; }; then
+    echo done > .venv/ml_installed.txt
+  else
+    echo "WARNING: the Phase 3 model packages did not install. The website still works."
+  fi
+fi
+
 echo "[3/3] Starting the forecast API (fits the model, about 20 seconds) ..."
 "$VPY" api.py &
 API_PID=$!

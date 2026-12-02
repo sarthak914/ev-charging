@@ -34,7 +34,7 @@ if errorlevel 1 goto :fail
 set "VPY=.venv\Scripts\python.exe"
 echo [2/3] Installing packages (first time: a few minutes) ...
 "%VPY%" -m pip install -q --disable-pip-version-check -r requirements.txt
-if not errorlevel 1 goto :start
+if not errorlevel 1 goto :ml
 echo.
 echo The exact versions in requirements.txt did not install on this Python.
 echo Trying the newest versions that fit your Python instead ...
@@ -43,6 +43,23 @@ if exist "%LOOSE%" del "%LOOSE%"
 for /f "usebackq tokens=1 delims==" %%a in (`findstr /v /b "#" requirements.txt`) do echo %%a>>"%LOOSE%"
 "%VPY%" -m pip install -q --disable-pip-version-check -r "%LOOSE%"
 if errorlevel 1 goto :fail
+
+:ml
+REM --- 2b. Extra packages for the Phase 3 models (XGBoost, Prophet, PyTorch; about 1 GB) ---
+REM     Installed once. If they fail, the website still works: Phase 3 results are saved in CSVs.
+if exist ".venv\ml_installed.txt" goto :start
+echo [2b/3] Installing the Phase 3 model packages (first time only, can take 5-10 minutes) ...
+"%VPY%" -m pip install -q --disable-pip-version-check -r requirements-ml.txt
+if not errorlevel 1 goto :mldone
+set "LOOSEML=%TEMP%\chargecast_requirements_ml.txt"
+if exist "%LOOSEML%" del "%LOOSEML%"
+for /f "usebackq tokens=1 delims==" %%a in (`findstr /v /b "# -r" requirements-ml.txt`) do echo %%a>>"%LOOSEML%"
+"%VPY%" -m pip install -q --disable-pip-version-check -r "%LOOSEML%"
+if not errorlevel 1 goto :mldone
+echo WARNING: the Phase 3 model packages did not install. The website still works.
+goto :start
+:mldone
+echo done> ".venv\ml_installed.txt"
 
 :start
 REM --- 3. Start the API in its own window (skip if it is already running) ---

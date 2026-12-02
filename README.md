@@ -27,7 +27,8 @@ bash setup_and_run.sh
 
 The script creates a private Python environment in a `.venv` folder, installs the packages from
 `requirements.txt`, starts the forecast API and opens the website at <http://127.0.0.1:8000>.
-The first run takes a few minutes (package downloads); later runs start in about 20 seconds.
+The first run takes about 10 to 15 minutes (package downloads, mostly PyTorch for the Phase 3 models);
+later runs start in about 20 seconds.
 To stop, close the "ChargeCast API" window (Windows) or press Ctrl+C (macOS / Linux).
 
 Other useful addresses while it is running:
@@ -35,21 +36,17 @@ Other useful addresses while it is running:
 - <http://127.0.0.1:8000/docs>: try every API endpoint in the browser
 - <http://127.0.0.1:8000/api/forecast?start=2019-04-17%2000:00>: a 24-hour forecast as JSON
 
-### Run the notebooks
+### Run the notebooks (all the models)
 
-After the setup script has run once, open JupyterLab from the same environment:
+The setup script also installs everything the notebooks need, including XGBoost, Prophet and
+PyTorch for Phase 3 (about 1 GB, first run only). Then:
 
-```powershell
-.venv\Scripts\python -m jupyter lab
-```
+**Windows:** double-click `open_notebooks.bat`.
 
-(on macOS / Linux: `.venv/bin/python -m jupyter lab`) and choose the "Python 3" kernel.
-The Phase 1 and Phase 2 notebooks run with the packages that are already installed.
-The Phase 3 notebook also needs XGBoost, Prophet and PyTorch (about 1 GB):
+**macOS / Linux:** `.venv/bin/python -m jupyter lab`
 
-```powershell
-.venv\Scripts\python -m pip install -r requirements-ml.txt
-```
+Choose the "Python 3" kernel and run the notebooks in order (Phase 1, 2, 3). Each one reads the CSV
+files in this folder, so no API key or download is needed.
 
 ### Optional: the Streamlit dashboard
 
@@ -78,6 +75,7 @@ needs an ACN-Data API key (free at <https://ev.caltech.edu/dataset>). Never comm
 | `web/` | The website (plain HTML, CSS and JavaScript) that gets all of its data from the API |
 | `app.py` | Streamlit dashboard (optional) |
 | `setup_and_run.bat`, `setup_and_run.sh` | One-click setup and start for Windows and for macOS / Linux |
+| `open_notebooks.bat` | Opens JupyterLab with the project's `.venv` (Windows) |
 | `start_demo.bat` | Starts the API with the Python already on your PATH (no `.venv`) |
 | `requirements.txt`, `requirements-ml.txt` | Pinned package versions (website + notebooks, and the extra Phase 3 packages) |
 | `acn_caltech_raw.json` | Raw API download (10,849 sessions) |
