@@ -1,9 +1,0 @@
-# Extra (large) packages needed only to RE-RUN the Phase 3 notebook
-# (XGBoost, Prophet and an LSTM in PyTorch). The website does not need them,
-# because the Phase 3 results are already saved in the phase3_*.csv files.
-# Install with:  python -m pip install -r requirements-ml.txt   (about 1 GB download, mostly PyTorch)
--r requirements.txt
-scikit-learn==1.9.1
-xgboost==3.4.1
-prophet==1.5.0
-torch==2.15.0
