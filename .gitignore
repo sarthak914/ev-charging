@@ -24,3 +24,6 @@ Final_Milestone3/
 *.docx
 *.pdf
 ~$*
+
+# Old website/API files kept locally only (project is notebook-only now)
+_old_frontend/
