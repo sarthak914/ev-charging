@@ -1,4 +1,4 @@
-# ChargeCast: forecasting EV charging congestion
+# Forecasting EV charging congestion (time-series analysis)
 
 A time-series analysis course project that asks one question:
 
@@ -7,9 +7,8 @@ A time-series analysis course project that asks one question:
 It uses real charging sessions from the Caltech Adaptive Charging Network (54 chargers in a
 campus parking garage in Pasadena, California, 1 Sep 2018 to 30 Apr 2019), turns them into an
 hourly series of **occupied chargers**, forecasts the next 24 hours, and flags **congested hours**
-(80% or more of the 54 chargers in use, i.e. 44+ cars).
-
-![ChargeCast website](docs/screenshot.png)
+(80% or more of the 54 chargers in use, i.e. 44+ cars). Everything, including all the charts,
+lives in three Jupyter notebooks.
 
 ## Run it (no API key needed)
 
@@ -25,64 +24,39 @@ You only need **Python 3.12 or newer** ([python.org](https://www.python.org/down
 bash setup_and_run.sh
 ```
 
-The script creates a private Python environment in a `.venv` folder, installs the packages from
-`requirements.txt`, starts the forecast API and opens the website at <http://127.0.0.1:8000>.
-The first run takes about 10 to 15 minutes (package downloads, mostly PyTorch for the Phase 3 models);
-later runs start in about 20 seconds.
-To stop, close the "ChargeCast API" window (Windows) or press Ctrl+C (macOS / Linux).
+The script creates a private Python environment in a `.venv` folder, installs every package from
+`requirements.txt` and opens JupyterLab in your browser. The first run takes about 10 minutes
+(package downloads, mostly PyTorch for the Phase 3 models); later runs open JupyterLab in a few seconds.
 
-Other useful addresses while it is running:
+In JupyterLab, open the notebooks in order and choose **Run > Run All Cells**:
 
-- <http://127.0.0.1:8000/docs>: try every API endpoint in the browser
-- <http://127.0.0.1:8000/api/forecast?start=2019-04-17%2000:00>: a 24-hour forecast as JSON
+1. `EV_Charging_Phase1_EDA.ipynb`
+2. `EV_Charging_Phase2_Models.ipynb`
+3. `EV_Charging_Phase3_Models.ipynb` (the slowest: it trains XGBoost, Prophet and LSTM networks)
 
-### Run the notebooks (all the models)
+To stop, close the black setup window (Windows) or press Ctrl+C (macOS / Linux).
 
-The setup script also installs everything the notebooks need, including XGBoost, Prophet and
-PyTorch for Phase 3 (about 1 GB, first run only). Then:
+### Optional: re-downloading the raw data
 
-**Windows:** double-click `open_notebooks.bat`.
-
-**macOS / Linux:** `.venv/bin/python -m jupyter lab`
-
-Choose the "Python 3" kernel and run the notebooks in order (Phase 1, 2, 3). Each one reads the CSV
-files in this folder, so no API key or download is needed.
-
-### Optional: the Streamlit dashboard
-
-`app.py` is an older Streamlit version of the dashboard. With the API running, start it with:
-
-```powershell
-.venv\Scripts\python -m streamlit run app.py
-```
-
-### Optional: settings and re-downloading the raw data
-
-Everything works without a `.env` file. To change the host, port or data folder, or to download the
-raw data again yourself, copy `.env.example` to `.env` and fill it in. Only `acn_download.ipynb`
-needs an ACN-Data API key (free at <https://ev.caltech.edu/dataset>). Never commit your `.env` file;
+Only `acn_download.ipynb` needs an ACN-Data API key (free at <https://ev.caltech.edu/dataset>).
+Copy `.env.example` to `.env` and put your key after `ACN_API_KEY=`. Never commit your `.env` file;
 `.gitignore` already keeps it out of git.
 
 ## Folder layout
 
 | Path | What it is |
 | --- | --- |
-| `acn_download.ipynb` | Downloads the sessions from the ACN-Data API (needs your own key) and saves the CSV |
 | `EV_Charging_Phase1_EDA.ipynb` | Phase 1: data quality, the hourly series, seasonality, the fee break, decomposition, ACF |
 | `EV_Charging_Phase2_Models.ipynb` | Phase 2: stationarity tests and classical models (baselines, ARIMA/SARIMA, Holt-Winters, Profile + SARIMA) |
 | `EV_Charging_Phase3_Models.ipynb` | Phase 3: XGBoost, Prophet, LSTM and an ensemble, compared with the classical models |
-| `api.py` | FastAPI backend: loads the CSVs, fits the best model at start-up, serves JSON and the website |
-| `web/` | The website (plain HTML, CSS and JavaScript) that gets all of its data from the API |
-| `app.py` | Streamlit dashboard (optional) |
-| `setup_and_run.bat`, `setup_and_run.sh` | One-click setup and start for Windows and for macOS / Linux |
-| `open_notebooks.bat` | Opens JupyterLab with the project's `.venv` (Windows) |
-| `start_demo.bat` | Starts the API with the Python already on your PATH (no `.venv`) |
-| `requirements.txt`, `requirements-ml.txt` | Pinned package versions (website + notebooks, and the extra Phase 3 packages) |
+| `acn_download.ipynb` | Downloads the sessions from the ACN-Data API (needs your own key) and saves the CSV |
+| `setup_and_run.bat`, `setup_and_run.sh` | One-click setup that opens JupyterLab (Windows, and macOS / Linux) |
+| `requirements.txt` | Pinned package versions for all the notebooks |
 | `acn_caltech_raw.json` | Raw API download (10,849 sessions) |
-| `acn_caltech_sessions.csv` | Cleaned sessions, one row per charging session |
+| `acn_caltech_sessions.csv` | Cleaned sessions, one row per charging session (input to Phase 1 and 2) |
 | `acn_hourly_timeseries.csv` | The hourly series: 5,801 hours with arrivals, occupied chargers, utilisation, congestion flag and calendar columns |
-| `phase2_*.csv`, `phase3_*.csv` | Saved model results, test forecasts and the next-24-hour forecast used by the website |
-| `.env.example` | Template for the optional settings file |
+| `phase2_*.csv`, `phase3_*.csv` | Model results and forecasts saved by the notebooks (Phase 3 reads the Phase 2 forecasts) |
+| `.env.example` | Template for the optional settings file (API key) |
 
 ## Data
 
@@ -110,8 +84,8 @@ left over) beats the seasonal-naive baseline by 28% and the hour-of-week average
 models did not beat the simple hour-of-week average. The full tables, including precision and recall of
 the high-demand flags, are in `phase2_model_comparison.csv` and `phase3_model_comparison.csv`.
 
-Note: after the fee was introduced, the garage never reached the 80% congestion line, so the alerts on
-the website also show a "high demand" level (50% of chargers) that the test month does reach.
+Note: after the fee was introduced, the garage never reached the 80% congestion line, so the notebooks
+also flag a "high demand" level (50% of chargers) that the test month does reach.
 
 ## Reference
 
